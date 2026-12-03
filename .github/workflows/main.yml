@@ -14,6 +14,7 @@ jobs:
       - uses: jdx/mise-action@v5.5.0
       - run: mise run setup
       - run: mise run lint
+      - run: exit 1
 
   run: exit 1
 
