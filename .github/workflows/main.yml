@@ -15,6 +15,8 @@ jobs:
       - run: mise run setup
       - run: mise run lint
 
+  run: exit 1
+
   test:
     runs-on: ubuntu-26.04
     steps:
