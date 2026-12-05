@@ -25,6 +25,9 @@ jobs:
       - uses: jdx/mise-action@v5.5.0
       - run: mise run setup
       - run: mise run test
+      - name: On fail message
+        if: ${{ failure() }}
+        run: echo 'Ой, тест, кажется, упал!'
 
   verify:
     name: CI result
