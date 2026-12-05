@@ -49,3 +49,7 @@ jobs:
       - name: Conditional print
         if: ${{ github.event_name == 'workflow_dispatch' }}
         run: printf 'Это ручной запуск!'
+      - name: Print GitHub env variable
+        env:
+          LABEL: ${{ vars.CI_LABEL || 'training' }}
+        run: printf '%s\n' "$LABEL"
