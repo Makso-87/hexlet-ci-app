@@ -6,6 +6,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+env:
+  CHECK_LABEL: Харе Кришна!
+
 jobs:
   lint:
     runs-on: ubuntu-26.04
@@ -29,3 +32,17 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - run: echo "All checks passed"
+
+  useVars:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Print labels
+        run: |
+          printf '%s\n' "$CHECK_LABEL"
+          printf '%s\n' "$GITHUB_WORKFLOW"
+      - name: Print redefined label
+        env:
+          CHECK_LABEL: Гауранга!
+        run: printf '%s\n' "$CHECK_LABEL"
+      - name: Print workflow label
+        run: printf '%s\n' "$CHECK_LABEL"
