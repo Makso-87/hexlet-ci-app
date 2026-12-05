@@ -46,3 +46,6 @@ jobs:
         run: printf '%s\n' "$CHECK_LABEL"
       - name: Print workflow label
         run: printf '%s\n' "$CHECK_LABEL"
+      - name: Conditional print
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: printf 'Это ручной запуск!'
