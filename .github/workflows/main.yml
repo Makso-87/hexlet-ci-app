@@ -44,6 +44,9 @@ jobs:
         id: report-meta
         run: echo 'name=test-report' >> "$GITHUB_OUTPUT"
 
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.5.0
+
       - name: Locate pnpm store
         id: pnpm-store
         run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
@@ -56,8 +59,6 @@ jobs:
           restore-keys: |
             pnpm-${{ runner.os }}-${{ runner.arch }}-
 
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.5.0
       - run: mise run setup
 
       - name: Show cache result
