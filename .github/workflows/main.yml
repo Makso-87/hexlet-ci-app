@@ -64,5 +64,7 @@ jobs:
         if: ${{ github.event_name == 'workflow_dispatch' }}
         env:
           TRAINING_SECRET: ${{ secrets.TRAINING_SECRET }}
-        run: printf '%s\n' "$TRAINING_SECRET"
+        run: |
+          test -n "$TRAINING_SECRET"
+          echo 'Training secret is available'
 
